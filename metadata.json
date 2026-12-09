@@ -1,0 +1,6 @@
+{
+  "name": "A Fábrica Mágica do Noel: Missão Matemática",
+  "description": "Jogo educativo 3D natalino alinhado à BNCC (EF03MA05 e EF03MA06) para alunos do 3º ano do Ensino Fundamental, com problemas dinâmicos, tutoria de cálculo mental por IA e oficina de criação.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
