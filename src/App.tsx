@@ -23,7 +23,10 @@ import { SantaWorkshop3D } from './components/SantaWorkshop3D';
 import { CreationWorkshopModal } from './components/CreationWorkshopModal';
 import { CertificateModal } from './components/CertificateModal';
 import { ElfAvatar } from './components/ElfAvatars';
+import { IceClockTimer } from './components/IceClockTimer';
 import { CameraPreset, GameProgress, MathProblem } from './types/game';
+
+const QUESTION_TIMER_SECONDS = 60;
 
 const STORAGE_KEY = 'noel_missao_matematica_v1';
 
@@ -76,6 +79,21 @@ const DOCK_SNOWFLAKES = [
   { left: '96%', size: 3, dur: '6.2s', delay: '-4.3s', drift: '10px', opacity: 0.45 },
 ];
 
+const ICE_CRACK_SHARDS = [
+  { top: '2%', left: '8%', size: 15, rot: '-18deg', dx: '4px', dy: '5px', dur: '0.95s', delay: '0s' },
+  { top: '1%', left: '34%', size: 13, rot: '12deg', dx: '-3px', dy: '6px', dur: '1.1s', delay: '0.25s' },
+  { top: '2%', left: '66%', size: 14, rot: '-10deg', dx: '3px', dy: '5px', dur: '0.9s', delay: '0.5s' },
+  { top: '3%', left: '91%', size: 16, rot: '22deg', dx: '-5px', dy: '5px', dur: '1.05s', delay: '0.15s' },
+  { top: '26%', left: '1%', size: 14, rot: '78deg', dx: '6px', dy: '-2px', dur: '1.0s', delay: '0.35s' },
+  { top: '54%', left: '0.5%', size: 15, rot: '88deg', dx: '6px', dy: '3px', dur: '0.92s', delay: '0.65s' },
+  { top: '28%', left: '96.5%', size: 14, rot: '-76deg', dx: '-6px', dy: '2px', dur: '1.08s', delay: '0.2s' },
+  { top: '62%', left: '96%', size: 15, rot: '-84deg', dx: '-6px', dy: '-3px', dur: '0.88s', delay: '0.45s' },
+  { top: '94%', left: '10%', size: 15, rot: '160deg', dx: '4px', dy: '-5px', dur: '1.02s', delay: '0.3s' },
+  { top: '95%', left: '42%', size: 13, rot: '-170deg', dx: '-3px', dy: '-6px', dur: '0.94s', delay: '0.55s' },
+  { top: '94%', left: '72%', size: 14, rot: '172deg', dx: '3px', dy: '-5px', dur: '1.12s', delay: '0.1s' },
+  { top: '93%', left: '91%', size: 16, rot: '-155deg', dx: '-5px', dy: '-5px', dur: '0.96s', delay: '0.4s' },
+];
+
 export default function App() {
   const [hasStarted, setHasStarted] = useState<boolean>(false);
   const [progress, setProgress] = useState<GameProgress>(() => {
@@ -101,6 +119,10 @@ export default function App() {
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [isAnsweredCorrectly, setIsAnsweredCorrectly] = useState<boolean>(false);
   const [celebrating3D, setCelebrating3D] = useState<boolean>(false);
+
+  const [isTimerEnabled, setIsTimerEnabled] = useState<boolean>(false);
+  const [timeLeft, setTimeLeft] = useState<number>(QUESTION_TIMER_SECONDS);
+  const [isTimeExpired, setIsTimeExpired] = useState<boolean>(false);
 
   const [wiseElfHint, setWiseElfHint] = useState<string | null>(null);
   const [isLoadingHint, setIsLoadingHint] = useState<boolean>(false);
@@ -163,6 +185,8 @@ export default function App() {
       setIsLoadingProblem(true);
       setSelectedOption(null);
       setIsAnsweredCorrectly(false);
+      setIsTimeExpired(false);
+      setTimeLeft(QUESTION_TIMER_SECONDS);
       setWiseElfHint(null);
 
       const problem = await fetchDynamicProblem(phaseId, studentName, usedOfflineIds);
@@ -172,6 +196,107 @@ export default function App() {
     },
     [usedOfflineIds]
   );
+
+  const handleToggleTimer = () => {
+    if (!isTimerEnabled) {
+      audioEngine.playIceActivate();
+      setIsTimerEnabled(true);
+      if (selectedOption === null && !isTimeExpired) {
+        setTimeLeft(QUESTION_TIMER_SECONDS);
+      }
+    } else {
+      audioEngine.playClick();
+      setIsTimerEnabled(false);
+    }
+  };
+
+  // Optional 60-second festive ice clock countdown per question
+  useEffect(() => {
+    if (
+      !hasStarted ||
+      !isTimerEnabled ||
+      isLoadingProblem ||
+      selectedOption !== null ||
+      isTimeExpired ||
+      isWorkshopOpen ||
+      isCertificateOpen
+    ) {
+      return;
+    }
+
+    if (timeLeft <= 0) return;
+
+    const timerId = window.setTimeout(() => {
+      const next = Math.max(0, timeLeft - 1);
+      setTimeLeft(next);
+      if (next > 0 && next <= 5) {
+        audioEngine.playIceTick();
+      }
+    }, 1000);
+
+    return () => window.clearTimeout(timerId);
+  }, [
+    hasStarted,
+    isTimerEnabled,
+    isLoadingProblem,
+    selectedOption,
+    isTimeExpired,
+    isWorkshopOpen,
+    isCertificateOpen,
+    timeLeft,
+  ]);
+
+  // Handle time expiration cleanly (locks single attempt & shows correct answer + Wise Elf strategy)
+  useEffect(() => {
+    if (
+      !hasStarted ||
+      !isTimerEnabled ||
+      timeLeft !== 0 ||
+      isTimeExpired ||
+      selectedOption !== null ||
+      isLoadingProblem
+    ) {
+      return;
+    }
+
+    setIsTimeExpired(true);
+    setIsAnsweredCorrectly(false);
+    audioEngine.playGentleWrong();
+
+    const newPhaseAnswered = phaseAnsweredCount + 1;
+    setPhaseAnsweredCount(newPhaseAnswered);
+    const isPhaseDone = newPhaseAnswered >= activePhase.targetQuestions;
+
+    setProgress((prev) => {
+      const nextUnlocked = isPhaseDone
+        ? Math.min(10, Math.max(prev.unlockedPhaseId, activePhase.id + 1))
+        : prev.unlockedPhaseId;
+      return {
+        ...prev,
+        unlockedPhaseId: nextUnlocked,
+        totalAttempts: prev.totalAttempts + 1,
+      };
+    });
+
+    setWiseElfHint(
+      `O relógio de gelo terminou! A resposta correta era ${currentProblem.respostaCorreta}. ${
+        currentProblem.estrategiaMental ||
+        'Na próxima questão, tente separar centenas, dezenas e unidades!'
+      }`
+    );
+  }, [
+    hasStarted,
+    isTimerEnabled,
+    timeLeft,
+    isTimeExpired,
+    selectedOption,
+    isLoadingProblem,
+    phaseAnsweredCount,
+    activePhase.id,
+    activePhase.targetQuestions,
+    currentProblem.respostaCorreta,
+    currentProblem.estrategiaMental,
+  ]);
 
   // Keyboard shortcut 'H' to collapse/expand question panel (Cinema / Zen 3D view)
   useEffect(() => {
@@ -250,7 +375,7 @@ export default function App() {
   };
 
   const handleAnswerClick = async (option: number) => {
-    if (selectedOption !== null || isLoadingProblem) return;
+    if (selectedOption !== null || isTimeExpired || isLoadingProblem) return;
     setSelectedOption(option);
 
     const newPhaseAnswered = phaseAnsweredCount + 1;
@@ -264,12 +389,21 @@ export default function App() {
 
       const newPhaseCorrect = phaseCorrectCount + 1;
       setPhaseCorrectCount(newPhaseCorrect);
+      const isPerfectPhase = isPhaseDone && newPhaseCorrect >= activePhase.targetQuestions;
 
       audioEngine.playChristmasBells();
-      if (isPhaseDone) {
+      if (isPerfectPhase) {
+        setTimeout(() => {
+          audioEngine.playPhaseFanfare();
+          audioEngine.playElfApplauseCelebration();
+        }, 280);
+      } else if (isPhaseDone) {
         setTimeout(() => audioEngine.playPhaseFanfare(), 320);
       }
       triggerConfetti(isPhaseDone);
+      if (isPerfectPhase) {
+        setTimeout(() => triggerConfetti(true), 420);
+      }
 
       setProgress((prev) => {
         const currentStars = prev.starsByPhase[activePhase.id] || 0;
@@ -292,8 +426,10 @@ export default function App() {
       });
 
       setWiseElfHint(
-        currentProblem.estrategiaMental ||
-          'Resposta exata! Os duendes Tico e Teco já carregaram os presentes no trenó!'
+        isPerfectPhase
+          ? 'Incrível! Você acertou todas as questões da fase e os duendes Tico e Teco estão aplaudindo de pé!'
+          : currentProblem.estrategiaMental ||
+              'Resposta exata! Os duendes Tico e Teco já carregaram os presentes no trenó!'
       );
     } else {
       setIsAnsweredCorrectly(false);
@@ -346,6 +482,14 @@ export default function App() {
   const u2 = currentProblem.num2 % 10;
 
   const totalStarsEarned = (Object.values(progress.starsByPhase) as number[]).reduce((a, b) => a + b, 0);
+  const isTimerUrgent =
+    hasStarted &&
+    isTimerEnabled &&
+    !isLoadingProblem &&
+    selectedOption === null &&
+    !isTimeExpired &&
+    timeLeft > 0 &&
+    timeLeft <= 10;
 
   return (
     <div className="relative w-screen h-screen overflow-hidden bg-slate-950 select-none">
@@ -358,6 +502,17 @@ export default function App() {
         cameraPreset={cameraPreset}
         phaseId={activePhase.id}
       />
+
+      {/* 1.5 Subtle Fluid Northern Lights (Aurora Borealis) across the upper winter sky */}
+      <div
+        aria-hidden="true"
+        className="aurora-borealis-layer pointer-events-none fixed inset-x-0 top-0 h-[46vh] z-10 overflow-hidden"
+      >
+        <div className="aurora-ribbon aurora-ribbon-1" />
+        <div className="aurora-ribbon aurora-ribbon-2" />
+        <div className="aurora-ribbon aurora-ribbon-3" />
+        <div className="aurora-curtain-shimmer" />
+      </div>
 
       {/* 2. Top Bar Contract: 1-row, 3-zone header (No backdrop-blur over WebGL) */}
       <header className="relative z-20 flex items-center justify-between gap-8 px-5 py-3 bg-slate-950/92 border-b border-slate-800">
@@ -562,13 +717,157 @@ export default function App() {
               onMouseMove={handleDockMouseMove}
               className={`group rounded-2xl rounded-tl-none bg-slate-950/95 p-4 sm:p-5 shadow-2xl space-y-3.5 dock-magic-border max-h-[calc(100vh-128px)] overflow-y-auto ${
                 isFullscreen ? 'dock-fullscreen-highlight' : ''
-              }`}
+              } ${isTimerUrgent ? 'dock-ice-cracking' : ''}`}
             >
-              {/* Interactive Golden Starlight Cursor Halo, Twinkling Gold Particles & Falling CSS Snowflakes */}
+              {/* Interactive Golden Starlight Cursor Halo, Twinkling Gold Particles, Falling Snowflakes & Cracking Ice Edges */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none !absolute inset-0 rounded-[inherit] overflow-hidden !z-0"
               >
+                {isTimerUrgent && (
+                  <div className="absolute inset-0 dock-ice-frost-rim rounded-[inherit]">
+                    {/* Top-Left Ice Fracture Web */}
+                    <svg
+                      viewBox="0 0 110 110"
+                      className="absolute top-0 left-0 w-24 h-24 text-sky-200"
+                      fill="none"
+                    >
+                      <path
+                        d="M0 0 L28 16 L46 8 M28 16 L22 42 L44 54 M22 42 L6 64 M0 28 L16 32"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="ice-crack-path"
+                        style={{ '--crack-dur': '1.15s', '--crack-delay': '0s' } as React.CSSProperties}
+                      />
+                      <path
+                        d="M14 0 L34 26 L64 22 M34 26 L48 42"
+                        stroke="#f0f9ff"
+                        strokeWidth="1.15"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="ice-crack-path"
+                        style={{ '--crack-dur': '1.35s', '--crack-delay': '0.2s' } as React.CSSProperties}
+                      />
+                    </svg>
+
+                    {/* Top-Right Ice Fracture Web */}
+                    <svg
+                      viewBox="0 0 110 110"
+                      className="absolute top-0 right-0 w-24 h-24 text-sky-200"
+                      fill="none"
+                    >
+                      <path
+                        d="M110 0 L80 18 L60 10 M80 18 L88 46 L66 56 M88 46 L104 70 M110 30 L92 34"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="ice-crack-path"
+                        style={{ '--crack-dur': '1.25s', '--crack-delay': '0.15s' } as React.CSSProperties}
+                      />
+                      <path
+                        d="M92 0 L72 28 L48 24 M72 28 L60 44"
+                        stroke="#f0f9ff"
+                        strokeWidth="1.15"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="ice-crack-path"
+                        style={{ '--crack-dur': '1.1s', '--crack-delay': '0.4s' } as React.CSSProperties}
+                      />
+                    </svg>
+
+                    {/* Bottom-Left Ice Fracture Web */}
+                    <svg
+                      viewBox="0 0 110 110"
+                      className="absolute bottom-0 left-0 w-24 h-24 text-sky-200"
+                      fill="none"
+                    >
+                      <path
+                        d="M0 110 L26 92 L50 98 M26 92 L18 66 L42 54 M18 66 L4 44 M0 82 L15 76"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="ice-crack-path"
+                        style={{ '--crack-dur': '1.2s', '--crack-delay': '0.3s' } as React.CSSProperties}
+                      />
+                      <path
+                        d="M16 110 L36 82 L62 86"
+                        stroke="#f0f9ff"
+                        strokeWidth="1.15"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="ice-crack-path"
+                        style={{ '--crack-dur': '1.3s', '--crack-delay': '0.1s' } as React.CSSProperties}
+                      />
+                    </svg>
+
+                    {/* Bottom-Right Ice Fracture Web */}
+                    <svg
+                      viewBox="0 0 110 110"
+                      className="absolute bottom-0 right-0 w-24 h-24 text-sky-200"
+                      fill="none"
+                    >
+                      <path
+                        d="M110 110 L82 90 L58 98 M82 90 L90 64 L66 52 M90 64 L104 40 M110 80 L94 74"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="ice-crack-path"
+                        style={{ '--crack-dur': '1.08s', '--crack-delay': '0.22s' } as React.CSSProperties}
+                      />
+                      <path
+                        d="M94 110 L74 82 L46 88"
+                        stroke="#f0f9ff"
+                        strokeWidth="1.15"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="ice-crack-path"
+                        style={{ '--crack-dur': '1.28s', '--crack-delay': '0.45s' } as React.CSSProperties}
+                      />
+                    </svg>
+
+                    {/* Cracking / Splintering Faceted Ice Crystal Shards around perimeter */}
+                    {ICE_CRACK_SHARDS.map((shard, idx) => (
+                      <svg
+                        key={`ice-shard-${idx}`}
+                        viewBox="0 0 24 24"
+                        width={shard.size}
+                        height={shard.size}
+                        className="absolute ice-crystal-shard"
+                        style={
+                          {
+                            top: shard.top,
+                            left: shard.left,
+                            '--shard-rot': shard.rot,
+                            '--shard-dx': shard.dx,
+                            '--shard-dy': shard.dy,
+                            '--shard-dur': shard.dur,
+                            '--shard-delay': shard.delay,
+                          } as React.CSSProperties
+                        }
+                      >
+                        <polygon
+                          points="12,1 18,9 14,23 6,15"
+                          fill="#e0f2fe"
+                          fillOpacity="0.92"
+                          stroke="#38bdf8"
+                          strokeWidth="1.1"
+                        />
+                        <polyline
+                          points="12,1 12,13 18,9"
+                          fill="none"
+                          stroke="#ffffff"
+                          strokeWidth="0.9"
+                        />
+                      </svg>
+                    ))}
+                  </div>
+                )}
+
                 <div className="absolute inset-0 dock-starlight-cursor" />
                 {DOCK_STAR_PARTICLES.map((p, idx) => (
                   <svg
@@ -725,7 +1024,7 @@ export default function App() {
                       audioEngine.playClick();
                       loadNewProblem(activePhase.id, 'Ajudante do Noel');
                     }}
-                    disabled={isLoadingProblem || selectedOption !== null}
+                    disabled={isLoadingProblem || selectedOption !== null || isTimeExpired}
                     className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 hover:text-amber-200 font-semibold text-xs transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap shrink-0"
                     title="Embaralhar e sortear outra pergunta"
                   >
@@ -734,6 +1033,16 @@ export default function App() {
                   </button>
                 </div>
               </div>
+
+              {/* Optional Festive 60-Second Ice Clock Timer */}
+              <IceClockTimer
+                enabled={isTimerEnabled}
+                secondsLeft={timeLeft}
+                totalSeconds={QUESTION_TIMER_SECONDS}
+                isFrozen={selectedOption !== null || isLoadingProblem}
+                isExpired={isTimeExpired}
+                onToggle={handleToggleTimer}
+              />
 
               {/* Centered, Highly Visible Question Statement */}
               <div className="space-y-1.5 rounded-xl bg-slate-900/75 border border-slate-800 p-3.5">
@@ -761,7 +1070,7 @@ export default function App() {
               {/* 4 Shuffled Answer Alternatives (Strictly 1 Attempt per Question) */}
               <div className="grid grid-cols-2 gap-2.5">
                 {currentProblem.alternativas.map((option) => {
-                  const hasAttempted = selectedOption !== null;
+                  const hasAttempted = selectedOption !== null || isTimeExpired;
                   const isSelected = selectedOption === option;
                   const isCorrect = option === currentProblem.respostaCorreta;
 
@@ -798,8 +1107,8 @@ export default function App() {
                 })}
               </div>
 
-              {/* Primary Action Row: Wise Elf AI Tutor (before attempt) OR Next Challenge (after 1 attempt) */}
-              {selectedOption === null ? (
+              {/* Primary Action Row: Wise Elf AI Tutor (before attempt) OR Next Challenge (after 1 attempt or timeout) */}
+              {selectedOption === null && !isTimeExpired ? (
                 <button
                   type="button"
                   disabled={isLoadingHint || isLoadingProblem}
@@ -864,6 +1173,8 @@ export default function App() {
           setCurrentProblem(customProb);
           setSelectedOption(null);
           setIsAnsweredCorrectly(false);
+          setIsTimeExpired(false);
+          setTimeLeft(QUESTION_TIMER_SECONDS);
           setWiseElfHint(customProb.estrategiaMental || null);
         }}
         onRewardCustomSolve={() => {

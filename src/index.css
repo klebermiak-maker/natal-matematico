@@ -396,6 +396,335 @@
   will-change: transform, opacity;
 }
 
+@keyframes ice-crystal-pulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.55));
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 10px rgba(186, 230, 253, 0.92));
+  }
+}
+
+@keyframes ice-clock-wiggle {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+    filter: drop-shadow(0 0 6px rgba(251, 113, 133, 0.8));
+  }
+  20% {
+    transform: rotate(-7deg) scale(1.08);
+  }
+  40% {
+    transform: rotate(7deg) scale(1.08);
+  }
+  60% {
+    transform: rotate(-5deg) scale(1.05);
+  }
+  80% {
+    transform: rotate(5deg) scale(1.05);
+  }
+}
+
+@keyframes ice-bar-glint {
+  0% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.25);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+.ice-clock-frost-card {
+  box-shadow:
+    inset 0 0 16px rgba(56, 189, 248, 0.22),
+    0 0 14px rgba(56, 189, 248, 0.16);
+}
+
+.ice-clock-urgent-card {
+  box-shadow:
+    inset 0 0 18px rgba(251, 113, 133, 0.28),
+    0 0 16px rgba(251, 113, 133, 0.28);
+}
+
+.ice-clock-crystal-pulse {
+  animation: ice-crystal-pulse 2.6s ease-in-out infinite;
+}
+
+.ice-clock-wiggle {
+  animation: ice-clock-wiggle 0.7s ease-in-out infinite;
+}
+
+.ice-bar-shimmer {
+  animation: ice-bar-glint 2.2s ease-in-out infinite;
+}
+
+/* Subtle Fluid Northern Lights (Aurora Borealis) across upper sky */
+@keyframes aurora-wave-a {
+  0%, 100% {
+    transform: translate3d(-6%, -8%, 0) rotate(-3deg) scaleX(1.06) scaleY(1);
+    opacity: 0.62;
+  }
+  33% {
+    transform: translate3d(5%, 2%, 0) rotate(2deg) scaleX(1.12) scaleY(1.14);
+    opacity: 0.88;
+  }
+  66% {
+    transform: translate3d(-2%, -3%, 0) rotate(-1.5deg) scaleX(1.03) scaleY(0.94);
+    opacity: 0.72;
+  }
+}
+
+@keyframes aurora-wave-b {
+  0%, 100% {
+    transform: translate3d(6%, -4%, 0) rotate(2.5deg) scaleX(1.08) scaleY(1.05);
+    opacity: 0.54;
+  }
+  40% {
+    transform: translate3d(-7%, 3%, 0) rotate(-2.5deg) scaleX(1.15) scaleY(0.92);
+    opacity: 0.82;
+  }
+  75% {
+    transform: translate3d(2%, -6%, 0) rotate(1deg) scaleX(1.04) scaleY(1.12);
+    opacity: 0.66;
+  }
+}
+
+@keyframes aurora-wave-c {
+  0%, 100% {
+    transform: translate3d(-4%, 0%, 0) skewX(-8deg) scaleY(0.96);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(6%, -5%, 0) skewX(8deg) scaleY(1.16);
+    opacity: 0.78;
+  }
+}
+
+@keyframes aurora-curtain-drift {
+  0%, 100% {
+    transform: translate3d(-4%, 0, 0);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate3d(4%, 0, 0);
+    opacity: 0.56;
+  }
+}
+
+.aurora-borealis-layer {
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.78) 42%,
+    rgba(0, 0, 0, 0.25) 76%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.78) 42%,
+    rgba(0, 0, 0, 0.25) 76%,
+    transparent 100%
+  );
+}
+
+.aurora-ribbon {
+  position: absolute;
+  inset: -18% -14% 0 -14%;
+  will-change: transform, opacity;
+}
+
+.aurora-ribbon-1 {
+  background:
+    radial-gradient(ellipse 46% 52% at 24% 26%, rgba(16, 185, 129, 0.36) 0%, rgba(45, 212, 191, 0.22) 38%, transparent 72%),
+    radial-gradient(ellipse 40% 48% at 62% 20%, rgba(52, 211, 153, 0.32) 0%, rgba(56, 189, 248, 0.16) 44%, transparent 74%),
+    radial-gradient(ellipse 34% 42% at 86% 28%, rgba(45, 212, 191, 0.26) 0%, transparent 70%);
+  animation: aurora-wave-a 19s ease-in-out infinite;
+}
+
+.aurora-ribbon-2 {
+  background:
+    radial-gradient(ellipse 42% 50% at 38% 18%, rgba(34, 211, 238, 0.26) 0%, rgba(168, 85, 247, 0.16) 46%, transparent 74%),
+    radial-gradient(ellipse 44% 52% at 76% 24%, rgba(139, 92, 246, 0.24) 0%, rgba(52, 211, 153, 0.2) 42%, transparent 75%),
+    radial-gradient(ellipse 32% 40% at 12% 30%, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+  animation: aurora-wave-b 24s ease-in-out infinite;
+}
+
+.aurora-ribbon-3 {
+  background:
+    radial-gradient(ellipse 55% 36% at 50% 14%, rgba(110, 231, 183, 0.26) 0%, rgba(125, 211, 252, 0.15) 45%, rgba(192, 132, 252, 0.12) 66%, transparent 82%);
+  animation: aurora-wave-c 15s ease-in-out infinite;
+}
+
+.aurora-curtain-shimmer {
+  position: absolute;
+  inset: 0 -10% 10% -10%;
+  background-image: repeating-linear-gradient(
+    98deg,
+    transparent 0%,
+    transparent 4.5%,
+    rgba(110, 231, 183, 0.12) 6.5%,
+    rgba(56, 189, 248, 0.08) 8.5%,
+    transparent 11.5%
+  );
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 48% 22%, #000 18%, transparent 78%);
+  mask-image: radial-gradient(ellipse 85% 75% at 48% 22%, #000 18%, transparent 78%);
+  animation: aurora-curtain-drift 13s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Cracking Ice Crystals along dock edges during the last 10 seconds */
+@keyframes dock-ice-crack-border {
+  0%, 100% {
+    background-position: 0% 0%, 0% 50%;
+    box-shadow:
+      0 22px 48px -8px rgba(2, 6, 23, 0.96),
+      0 0 24px 3px rgba(125, 211, 252, 0.65),
+      0 0 52px 8px rgba(56, 189, 248, 0.42),
+      inset 0 0 32px 4px rgba(186, 230, 253, 0.45),
+      inset 0 0 14px 2px rgba(240, 249, 255, 0.65);
+  }
+  28% {
+    background-position: 0% 0%, 70% 50%;
+    box-shadow:
+      0 26px 54px -8px rgba(2, 6, 23, 0.98),
+      0 0 34px 6px rgba(224, 242, 254, 0.9),
+      0 0 72px 12px rgba(56, 189, 248, 0.62),
+      inset 0 0 42px 6px rgba(125, 211, 252, 0.6),
+      inset 0 0 18px 2px rgba(255, 255, 255, 0.85);
+  }
+  36% {
+    background-position: 0% 0%, 100% 50%;
+    box-shadow:
+      0 22px 46px -8px rgba(2, 6, 23, 0.95),
+      0 0 20px 2px rgba(56, 189, 248, 0.55),
+      0 0 44px 6px rgba(14, 165, 233, 0.35),
+      inset 0 0 26px 3px rgba(186, 230, 253, 0.38);
+  }
+  68% {
+    background-position: 0% 0%, 40% 50%;
+    box-shadow:
+      0 26px 52px -8px rgba(2, 6, 23, 0.97),
+      0 0 32px 5px rgba(186, 230, 253, 0.84),
+      0 0 66px 10px rgba(56, 189, 248, 0.56),
+      inset 0 0 38px 5px rgba(125, 211, 252, 0.55),
+      inset 0 0 16px 2px rgba(255, 255, 255, 0.78);
+  }
+}
+
+@keyframes dock-ice-micro-shiver {
+  0%, 84%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  87% {
+    transform: translate3d(-1.5px, 0.5px, 0);
+  }
+  90% {
+    transform: translate3d(1.5px, -0.5px, 0);
+  }
+  93% {
+    transform: translate3d(-1px, -0.5px, 0);
+  }
+  96% {
+    transform: translate3d(1px, 0.5px, 0);
+  }
+}
+
+@keyframes ice-crack-line-snap {
+  0% {
+    stroke-dashoffset: 140;
+    opacity: 0.2;
+  }
+  18% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.98)) drop-shadow(0 0 12px rgba(56, 189, 248, 0.95));
+  }
+  45% {
+    stroke-dashoffset: 0;
+    opacity: 0.78;
+    filter: drop-shadow(0 0 4px rgba(186, 230, 253, 0.8));
+  }
+  72% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    filter: drop-shadow(0 0 7px rgba(255, 255, 255, 1)) drop-shadow(0 0 14px rgba(56, 189, 248, 0.95));
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.65;
+  }
+}
+
+@keyframes ice-shard-crackle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.85) rotate(var(--shard-rot, 0deg));
+    opacity: 0.55;
+    filter: drop-shadow(0 0 4px rgba(186, 230, 253, 0.8));
+  }
+  22% {
+    transform: translate3d(var(--shard-dx, 4px), var(--shard-dy, -4px), 0) scale(1.28) rotate(calc(var(--shard-rot, 0deg) + 14deg));
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 1)) drop-shadow(0 0 14px rgba(56, 189, 248, 1));
+  }
+  38% {
+    transform: translate3d(calc(var(--shard-dx, 4px) * 1.4), calc(var(--shard-dy, -4px) * 1.4), 0) scale(0.92) rotate(calc(var(--shard-rot, 0deg) - 8deg));
+    opacity: 0.82;
+  }
+  68% {
+    transform: translate3d(calc(var(--shard-dx, 4px) * 0.4), calc(var(--shard-dy, -4px) * 0.4), 0) scale(1.18) rotate(calc(var(--shard-rot, 0deg) + 10deg));
+    opacity: 0.98;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.98)) drop-shadow(0 0 12px rgba(125, 211, 252, 0.95));
+  }
+}
+
+.dock-magic-border.dock-ice-cracking {
+  background-image:
+    linear-gradient(rgba(2, 10, 28, 0.96), rgba(2, 10, 28, 0.96)),
+    linear-gradient(125deg, #e0f2fe, #38bdf8, #bae6fd, #0284c7, #f0f9ff, #38bdf8, #e0f2fe);
+  background-size: 100% 100%, 320% 320%;
+  animation:
+    dock-ice-crack-border 1.45s ease-in-out infinite,
+    dock-ice-micro-shiver 1s ease-in-out infinite;
+}
+
+.dock-magic-border.dock-ice-cracking::before {
+  background: linear-gradient(
+    115deg,
+    rgba(240, 249, 255, 0.98),
+    rgba(125, 211, 252, 0.96),
+    rgba(56, 189, 248, 0.95),
+    rgba(255, 255, 255, 1),
+    rgba(14, 165, 233, 0.92),
+    rgba(240, 249, 255, 0.98)
+  );
+  background-size: 300% 300%;
+  filter: blur(1.2px) brightness(1.38);
+  animation-duration: 1.4s;
+}
+
+.dock-ice-frost-rim {
+  box-shadow:
+    inset 0 0 26px 4px rgba(186, 230, 253, 0.34),
+    inset 0 0 8px 1px rgba(240, 249, 255, 0.52);
+}
+
+.ice-crack-path {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 0;
+  animation: ice-crack-line-snap var(--crack-dur, 1.3s) ease-out var(--crack-delay, 0s) infinite;
+}
+
+.ice-crystal-shard {
+  animation: ice-shard-crackle var(--shard-dur, 1.15s) ease-in-out var(--shard-delay, 0s) infinite;
+  will-change: transform, opacity, filter;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-elf-sway-left,
   .animate-elf-sway-right,
@@ -405,14 +734,25 @@
   .dock-magic-border,
   .dock-magic-border.dock-fullscreen-highlight,
   :fullscreen .dock-magic-border,
+  .dock-magic-border.dock-ice-cracking,
   .dock-magic-border:hover,
   .dock-magic-border::before,
   .dock-magic-border.dock-fullscreen-highlight::before,
   :fullscreen .dock-magic-border::before,
+  .dock-magic-border.dock-ice-cracking::before,
   .dock-magic-border::after,
   .dock-star-particle,
   .dock-magic-border:hover .dock-star-particle,
-  .dock-snowflake {
+  .dock-snowflake,
+  .ice-clock-crystal-pulse,
+  .ice-clock-wiggle,
+  .ice-bar-shimmer,
+  .aurora-ribbon-1,
+  .aurora-ribbon-2,
+  .aurora-ribbon-3,
+  .aurora-curtain-shimmer,
+  .ice-crack-path,
+  .ice-crystal-shard {
     animation: none;
   }
 
@@ -422,6 +762,13 @@
       0 22px 44px -8px rgba(2, 6, 23, 0.94),
       0 0 26px 3px rgba(251, 191, 36, 0.44),
       inset 0 0 26px 2px rgba(251, 191, 36, 0.34);
+  }
+
+  .dock-magic-border.dock-ice-cracking {
+    box-shadow:
+      0 22px 48px -8px rgba(2, 6, 23, 0.96),
+      0 0 28px 4px rgba(125, 211, 252, 0.72),
+      inset 0 0 32px 4px rgba(186, 230, 253, 0.48);
   }
 
   .dock-magic-border:hover {

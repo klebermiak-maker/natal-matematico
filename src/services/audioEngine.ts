@@ -194,6 +194,51 @@ class NatalAudioEngine {
     osc.stop(now + 0.05);
   }
 
+  // Som cristalino suave de tique de gelo nos últimos segundos do temporizador
+  public playIceTick() {
+    if (this.isMuted) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(2637.02, now); // E7 cristalino
+    gain.gain.setValueAtTime(0.0005, now);
+    gain.gain.linearRampToValueAtTime(0.035, now + 0.004);
+    gain.gain.exponentialRampToValueAtTime(0.0004, now + 0.09);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.1);
+  }
+
+  // Brilho cristalino ao ativar o Relógio de Gelo
+  public playIceActivate() {
+    if (this.isMuted) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    [1567.98, 2093.0, 2637.02].forEach((freq, idx) => {
+      const t = now + idx * 0.055;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.0005, t);
+      gain.gain.linearRampToValueAtTime(0.05, t + 0.006);
+      gain.gain.exponentialRampToValueAtTime(0.0004, t + 0.22);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.24);
+    });
+  }
+
   // Fanfarra natalina ao concluir uma fase
   public playPhaseFanfare() {
     if (this.isMuted) return;
@@ -227,6 +272,127 @@ class NatalAudioEngine {
 
       osc.start(startTime);
       osc.stop(startTime + note.d + 0.02);
+    });
+  }
+
+  // Comemoração especial com aplausos de duendes e gritos alegres ao acertar todas as questões de uma fase
+  public playElfApplauseCelebration() {
+    if (this.isMuted) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(0.88, now);
+    masterGain.connect(ctx.destination);
+
+    // Buffer de ruído branco curto reutilizável para cada palma
+    const clapLen = Math.floor(ctx.sampleRate * 0.055);
+    const clapBuffer = ctx.createBuffer(1, clapLen, ctx.sampleRate);
+    const data = clapBuffer.getChannelData(0);
+    for (let i = 0; i < clapLen; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+
+    // 1. Coro de aplausos de duendes (38 palmas leves e agudas em onda natural de 2,1s)
+    const clapCount = 38;
+    for (let i = 0; i < clapCount; i++) {
+      // Distribuição orgânica com pico entre 0.25s e 1.45s
+      const progress = i / clapCount;
+      const jitter = (Math.sin(i * 12.9898) * 0.5 + 0.5) * 0.07;
+      const startTime = now + progress * 1.85 + jitter;
+
+      // Envelope de volume do coro (sobe rápido, sustenta e desvanece alegremente)
+      const crowdEnv =
+        progress < 0.15
+          ? 0.45 + (progress / 0.15) * 0.55
+          : progress > 0.72
+          ? Math.max(0.18, (1 - progress) / 0.28)
+          : 1.0;
+
+      // Duplo micro-estalo típico de palma real
+      [0, 0.0085].forEach((microOffset, hitIdx) => {
+        const t = startTime + microOffset;
+        const src = ctx.createBufferSource();
+        src.buffer = clapBuffer;
+
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        // Faixa ligeiramente aguda (1350Hz–2550Hz) para soar como mãozinhas de duendes
+        const centerFreq = 1350 + ((i * 211 + hitIdx * 370) % 1200);
+        bp.frequency.setValueAtTime(centerFreq, t);
+        bp.Q.setValueAtTime(2.4 + (i % 3) * 0.6, t);
+
+        const gain = ctx.createGain();
+        const peak = (hitIdx === 0 ? 0.095 : 0.065) * crowdEnv;
+        gain.gain.setValueAtTime(0.0004, t);
+        gain.gain.linearRampToValueAtTime(peak, t + 0.003);
+        gain.gain.exponentialRampToValueAtTime(0.0004, t + 0.042);
+
+        src.connect(bp);
+        bp.connect(gain);
+        gain.connect(masterGain);
+
+        src.start(t);
+        src.stop(t + 0.048);
+      });
+    }
+
+    // 2. Comemorações alegres dos duendes ("Iuhu! / Viva!" com formante vocal agudo e glide ascendente)
+    const elfCheers = [
+      { t: 0.18, fStart: 620, fEnd: 1120, dur: 0.24, vol: 0.075 },
+      { t: 0.48, fStart: 700, fEnd: 1280, dur: 0.26, vol: 0.08 },
+      { t: 0.78, fStart: 590, fEnd: 1040, dur: 0.22, vol: 0.07 },
+      { t: 1.08, fStart: 760, fEnd: 1380, dur: 0.28, vol: 0.085 },
+      { t: 1.42, fStart: 680, fEnd: 1240, dur: 0.25, vol: 0.07 },
+    ];
+
+    elfCheers.forEach((cheer) => {
+      const startTime = now + cheer.t;
+      const osc = ctx.createOscillator();
+      const formant = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(cheer.fStart, startTime);
+      osc.frequency.exponentialRampToValueAtTime(cheer.fEnd, startTime + cheer.dur * 0.75);
+      osc.frequency.exponentialRampToValueAtTime(cheer.fEnd * 0.94, startTime + cheer.dur);
+
+      formant.type = 'bandpass';
+      formant.frequency.setValueAtTime(1650, startTime);
+      formant.Q.setValueAtTime(3.2, startTime);
+
+      gain.gain.setValueAtTime(0.0005, startTime);
+      gain.gain.linearRampToValueAtTime(cheer.vol, startTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0005, startTime + cheer.dur);
+
+      osc.connect(formant);
+      formant.connect(gain);
+      gain.connect(masterGain);
+
+      osc.start(startTime);
+      osc.stop(startTime + cheer.dur + 0.02);
+    });
+
+    // 3. Cascata festiva de sininhos dourados coroando a fase perfeita
+    const flourish = [783.99, 987.77, 1174.66, 1567.98, 2093.0];
+    flourish.forEach((freq, idx) => {
+      const t = now + 0.08 + idx * 0.085;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+
+      gain.gain.setValueAtTime(0.0005, t);
+      gain.gain.linearRampToValueAtTime(0.085, t + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0004, t + 0.55);
+
+      osc.connect(gain);
+      gain.connect(masterGain);
+
+      osc.start(t);
+      osc.stop(t + 0.58);
     });
   }
 
