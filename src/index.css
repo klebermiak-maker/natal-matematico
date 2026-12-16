@@ -76,36 +76,40 @@
     box-shadow:
       0 20px 38px -10px rgba(2, 6, 23, 0.9),
       0 0 16px 0px rgba(251, 191, 36, 0.22),
-      0 0 32px 1px rgba(245, 158, 11, 0.12),
-      inset 0 0 18px 1px rgba(251, 191, 36, 0.22),
-      inset 0 1px 12px 0px rgba(56, 189, 248, 0.16);
+      0 0 32px 1px rgba(6, 182, 212, 0.24),
+      inset 0 0 10px 1px rgba(165, 243, 252, 0.72),
+      inset 0 0 24px 3px rgba(34, 211, 238, 0.56),
+      inset 0 0 46px 4px rgba(6, 182, 212, 0.28);
   }
   52% {
     background-position: 0% 0%, 62% 50%;
     box-shadow:
       0 24px 44px -10px rgba(2, 6, 23, 0.94),
-      0 0 24px 2px rgba(251, 191, 36, 0.38),
-      0 0 46px 4px rgba(245, 158, 11, 0.22),
-      inset 0 0 26px 2px rgba(253, 224, 71, 0.3),
-      inset 0 1px 15px 1px rgba(254, 240, 138, 0.28);
+      0 0 24px 2px rgba(251, 191, 36, 0.36),
+      0 0 46px 4px rgba(34, 211, 238, 0.34),
+      inset 0 0 12px 1.5px rgba(207, 250, 254, 0.85),
+      inset 0 0 30px 4px rgba(34, 211, 238, 0.7),
+      inset 0 0 56px 5px rgba(6, 182, 212, 0.36);
   }
   66% {
     background-position: 0% 0%, 100% 50%;
     box-shadow:
       0 28px 50px -10px rgba(2, 6, 23, 0.96),
-      0 0 34px 4px rgba(254, 240, 138, 0.56),
-      0 0 64px 8px rgba(251, 191, 36, 0.34),
-      inset 0 0 32px 3px rgba(253, 224, 71, 0.4),
-      inset 0 1px 18px 1px rgba(255, 251, 235, 0.42);
+      0 0 34px 4px rgba(254, 240, 138, 0.54),
+      0 0 64px 8px rgba(34, 211, 238, 0.38),
+      inset 0 0 14px 2px rgba(207, 250, 254, 0.92),
+      inset 0 0 34px 4px rgba(34, 211, 238, 0.78),
+      inset 0 0 60px 6px rgba(6, 182, 212, 0.42);
   }
   80% {
     background-position: 0% 0%, 40% 50%;
     box-shadow:
       0 22px 40px -10px rgba(2, 6, 23, 0.92),
       0 0 20px 1px rgba(251, 191, 36, 0.28),
-      0 0 38px 2px rgba(245, 158, 11, 0.16),
-      inset 0 0 20px 1px rgba(251, 191, 36, 0.26),
-      inset 0 1px 12px 0px rgba(56, 189, 248, 0.18);
+      0 0 38px 2px rgba(6, 182, 212, 0.28),
+      inset 0 0 11px 1px rgba(165, 243, 252, 0.76),
+      inset 0 0 26px 3px rgba(34, 211, 238, 0.6),
+      inset 0 0 48px 4px rgba(6, 182, 212, 0.3);
   }
 }
 
@@ -115,28 +119,31 @@
     box-shadow:
       0 22px 44px -8px rgba(2, 6, 23, 0.94),
       0 0 22px 2px rgba(251, 191, 36, 0.34),
-      0 0 46px 4px rgba(245, 158, 11, 0.2),
-      inset 0 0 24px 2px rgba(251, 191, 36, 0.28),
-      inset 0 0 12px 1px rgba(254, 240, 138, 0.26);
+      0 0 46px 4px rgba(6, 182, 212, 0.28),
+      inset 0 0 12px 1.5px rgba(165, 243, 252, 0.8),
+      inset 0 0 28px 3px rgba(34, 211, 238, 0.64),
+      inset 0 0 54px 5px rgba(6, 182, 212, 0.34);
   }
   58% {
     background-position: 0% 0%, 82% 50%;
     box-shadow:
       0 28px 56px -8px rgba(2, 6, 23, 0.98),
-      0 0 38px 5px rgba(254, 240, 138, 0.68),
-      0 0 76px 10px rgba(251, 191, 36, 0.44),
-      0 0 110px 14px rgba(245, 158, 11, 0.22),
-      inset 0 0 38px 4px rgba(253, 224, 71, 0.46),
-      inset 0 0 18px 2px rgba(255, 251, 235, 0.5);
+      0 0 38px 5px rgba(254, 240, 138, 0.66),
+      0 0 76px 10px rgba(251, 191, 36, 0.42),
+      0 0 110px 14px rgba(34, 211, 238, 0.28),
+      inset 0 0 15px 2px rgba(207, 250, 254, 0.95),
+      inset 0 0 36px 5px rgba(34, 211, 238, 0.82),
+      inset 0 0 64px 6px rgba(6, 182, 212, 0.44);
   }
   74% {
     background-position: 0% 0%, 100% 50%;
     box-shadow:
       0 24px 48px -8px rgba(2, 6, 23, 0.95),
       0 0 26px 2px rgba(251, 191, 36, 0.42),
-      0 0 54px 6px rgba(245, 158, 11, 0.24),
-      inset 0 0 28px 2px rgba(251, 191, 36, 0.32),
-      inset 0 0 14px 1px rgba(254, 240, 138, 0.3);
+      0 0 54px 6px rgba(6, 182, 212, 0.3),
+      inset 0 0 13px 1.5px rgba(165, 243, 252, 0.84),
+      inset 0 0 30px 4px rgba(34, 211, 238, 0.68),
+      inset 0 0 56px 5px rgba(6, 182, 212, 0.36);
   }
 }
 
@@ -152,18 +159,18 @@
 @keyframes inner-edge-glow-sweep {
   0%, 35%, 100% {
     background-position: 0% 50%;
-    opacity: 0.62;
-    filter: blur(2.4px) brightness(1);
+    opacity: 0.82;
+    filter: blur(1.6px) brightness(1.15);
   }
   62% {
     background-position: 100% 50%;
     opacity: 1;
-    filter: blur(1.7px) brightness(1.42);
+    filter: blur(1.1px) brightness(1.52);
   }
   78% {
     background-position: 60% 50%;
-    opacity: 0.74;
-    filter: blur(2.2px) brightness(1.1);
+    opacity: 0.88;
+    filter: blur(1.4px) brightness(1.24);
   }
 }
 
@@ -173,7 +180,7 @@
   border: 2px solid transparent;
   background-image:
     linear-gradient(rgba(2, 6, 23, 0.95), rgba(2, 6, 23, 0.95)),
-    linear-gradient(125deg, #f59e0b, #fde047, #10b981, #fbbf24, #38bdf8, #fde047, #f59e0b);
+    linear-gradient(125deg, #06b6d4, #67e8f9, #fde047, #22d3ee, #38bdf8, #a5f3fc, #f59e0b, #06b6d4);
   background-origin: border-box;
   background-clip: padding-box, border-box;
   background-size: 100% 100%, 320% 320%;
@@ -187,7 +194,7 @@
 :fullscreen .dock-magic-border {
   background-image:
     linear-gradient(rgba(2, 6, 23, 0.96), rgba(2, 6, 23, 0.96)),
-    linear-gradient(125deg, #f59e0b, #fef08a, #fbbf24, #fde047, #38bdf8, #fef08a, #f59e0b);
+    linear-gradient(125deg, #22d3ee, #fef08a, #67e8f9, #fde047, #06b6d4, #a5f3fc, #f59e0b);
   animation:
     fullscreen-gold-border-pulse 3.8s ease-in-out infinite,
     dock-gentle-float-pulse 3.4s ease-in-out infinite;
@@ -198,15 +205,15 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 3px;
+  padding: 3.5px;
   background: linear-gradient(
     115deg,
-    rgba(251, 191, 36, 0.9),
-    rgba(254, 240, 138, 0.95),
-    rgba(56, 189, 248, 0.7),
-    rgba(253, 224, 71, 0.95),
-    rgba(52, 211, 153, 0.72),
-    rgba(251, 191, 36, 0.9)
+    rgba(34, 211, 238, 0.98),
+    rgba(207, 250, 254, 1),
+    rgba(6, 182, 212, 0.96),
+    rgba(103, 232, 249, 1),
+    rgba(56, 189, 248, 0.96),
+    rgba(34, 211, 238, 0.98)
   );
   background-size: 320% 320%;
   -webkit-mask:
@@ -216,41 +223,45 @@
   mask-composite: exclude;
   pointer-events: none;
   z-index: 0;
-  animation: inner-edge-glow-sweep 4.8s ease-in-out infinite;
+  animation: inner-edge-glow-sweep 4.2s ease-in-out infinite;
 }
 
 .dock-magic-border.dock-fullscreen-highlight::before,
 :fullscreen .dock-magic-border::before {
   background: linear-gradient(
     115deg,
-    rgba(254, 249, 195, 0.98),
-    rgba(253, 224, 71, 0.96),
-    rgba(251, 191, 36, 0.95),
-    rgba(255, 251, 235, 1),
-    rgba(245, 158, 11, 0.92),
-    rgba(254, 249, 195, 0.98)
+    rgba(103, 232, 249, 1),
+    rgba(236, 254, 255, 1),
+    rgba(34, 211, 238, 0.98),
+    rgba(254, 240, 138, 0.92),
+    rgba(6, 182, 212, 0.98),
+    rgba(103, 232, 249, 1)
   );
   background-size: 320% 320%;
-  animation-duration: 3.8s;
+  animation-duration: 3.4s;
 }
 
 .dock-magic-border::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 1px;
   border-radius: inherit;
+  border: 1px solid rgba(103, 232, 249, 0.55);
+  box-shadow:
+    inset 0 0 14px 1px rgba(34, 211, 238, 0.5),
+    inset 0 0 28px 2px rgba(6, 182, 212, 0.28);
   background: linear-gradient(
     100deg,
     transparent 15%,
-    rgba(253, 224, 71, 0.13) 35%,
-    rgba(254, 249, 195, 0.16) 50%,
-    rgba(251, 191, 36, 0.13) 65%,
+    rgba(34, 211, 238, 0.14) 36%,
+    rgba(165, 243, 252, 0.18) 50%,
+    rgba(6, 182, 212, 0.14) 64%,
     transparent 85%
   );
   background-size: 260% 100%;
   pointer-events: none;
   z-index: 0;
-  animation: inner-edge-glow-sweep 5.2s ease-in-out infinite;
+  animation: inner-edge-glow-sweep 5s ease-in-out infinite;
 }
 
 .dock-magic-border > * {
@@ -266,8 +277,9 @@
       0 0 22px 3px rgba(254, 240, 138, 0.62),
       0 0 48px 8px rgba(251, 191, 36, 0.48),
       0 0 84px 12px rgba(245, 158, 11, 0.28),
-      inset 0 0 36px 4px rgba(251, 191, 36, 0.42),
-      inset 0 0 16px 2px rgba(254, 249, 195, 0.45);
+      inset 0 0 14px 2px rgba(207, 250, 254, 0.9),
+      inset 0 0 34px 4px rgba(34, 211, 238, 0.78),
+      inset 0 0 58px 5px rgba(6, 182, 212, 0.38);
   }
   50% {
     background-position: 0% 0%, 100% 50%;
@@ -276,8 +288,9 @@
       0 0 30px 5px rgba(254, 249, 195, 0.78),
       0 0 64px 12px rgba(251, 191, 36, 0.62),
       0 0 105px 16px rgba(245, 158, 11, 0.38),
-      inset 0 0 46px 5px rgba(253, 224, 71, 0.52),
-      inset 0 0 22px 2px rgba(255, 251, 235, 0.55);
+      inset 0 0 18px 2px rgba(236, 254, 255, 0.96),
+      inset 0 0 44px 5px rgba(34, 211, 238, 0.88),
+      inset 0 0 68px 6px rgba(6, 182, 212, 0.48);
   }
 }
 
@@ -291,25 +304,29 @@
 .dock-magic-border:hover::before {
   background: linear-gradient(
     115deg,
-    rgba(255, 251, 235, 0.98),
-    rgba(253, 224, 71, 0.96),
-    rgba(251, 191, 36, 0.95),
-    rgba(254, 240, 138, 0.98),
-    rgba(245, 158, 11, 0.92),
-    rgba(255, 251, 235, 0.98)
+    rgba(236, 254, 255, 1),
+    rgba(34, 211, 238, 1),
+    rgba(253, 224, 71, 0.94),
+    rgba(103, 232, 249, 1),
+    rgba(6, 182, 212, 0.98),
+    rgba(236, 254, 255, 1)
   );
   background-size: 300% 300%;
-  filter: blur(1.4px) brightness(1.45);
+  filter: blur(1.2px) brightness(1.5);
   animation-duration: 2.2s;
 }
 
 .dock-magic-border:hover::after {
+  border-color: rgba(165, 243, 252, 0.85);
+  box-shadow:
+    inset 0 0 18px 2px rgba(34, 211, 238, 0.72),
+    inset 0 0 36px 3px rgba(6, 182, 212, 0.42);
   background: linear-gradient(
     105deg,
     transparent 10%,
-    rgba(254, 249, 195, 0.16) 32%,
-    rgba(253, 224, 71, 0.24) 50%,
-    rgba(251, 191, 36, 0.16) 68%,
+    rgba(34, 211, 238, 0.2) 32%,
+    rgba(254, 249, 195, 0.22) 50%,
+    rgba(103, 232, 249, 0.2) 68%,
     transparent 90%
   );
   background-size: 240% 100%;
@@ -756,19 +773,27 @@
     animation: none;
   }
 
+  .dock-magic-border {
+    box-shadow:
+      0 20px 38px -10px rgba(2, 6, 23, 0.9),
+      inset 0 0 12px 1px rgba(165, 243, 252, 0.75),
+      inset 0 0 28px 3px rgba(34, 211, 238, 0.6);
+  }
+
   .dock-magic-border.dock-fullscreen-highlight,
   :fullscreen .dock-magic-border {
     box-shadow:
       0 22px 44px -8px rgba(2, 6, 23, 0.94),
       0 0 26px 3px rgba(251, 191, 36, 0.44),
-      inset 0 0 26px 2px rgba(251, 191, 36, 0.34);
+      inset 0 0 14px 2px rgba(207, 250, 254, 0.85),
+      inset 0 0 32px 4px rgba(34, 211, 238, 0.7);
   }
 
   .dock-magic-border.dock-ice-cracking {
     box-shadow:
       0 22px 48px -8px rgba(2, 6, 23, 0.96),
       0 0 28px 4px rgba(125, 211, 252, 0.72),
-      inset 0 0 32px 4px rgba(186, 230, 253, 0.48);
+      inset 0 0 32px 4px rgba(186, 230, 253, 0.58);
   }
 
   .dock-magic-border:hover {
@@ -776,7 +801,8 @@
       0 24px 52px -8px rgba(2, 6, 23, 0.96),
       0 0 28px 4px rgba(254, 240, 138, 0.68),
       0 0 58px 10px rgba(251, 191, 36, 0.5),
-      inset 0 0 36px 4px rgba(251, 191, 36, 0.42);
+      inset 0 0 16px 2px rgba(207, 250, 254, 0.92),
+      inset 0 0 38px 4px rgba(34, 211, 238, 0.8);
   }
 }
 
