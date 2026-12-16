@@ -391,7 +391,7 @@ export default function App() {
       setPhaseCorrectCount(newPhaseCorrect);
       const isPerfectPhase = isPhaseDone && newPhaseCorrect >= activePhase.targetQuestions;
 
-      audioEngine.playChristmasBells();
+      audioEngine.playMagicalBells();
       if (isPerfectPhase) {
         setTimeout(() => {
           audioEngine.playPhaseFanfare();

@@ -57,7 +57,7 @@ export const CreationWorkshopModal: React.FC<CreationWorkshopModalProps> = ({
     if (!createdProblem || selectedOption !== null) return;
     setSelectedOption(option);
     if (option === createdProblem.respostaCorreta) {
-      audioEngine.playChristmasBells();
+      audioEngine.playMagicalBells();
       setFeedback('Parabéns! Você criou e resolveu seu próprio desafio matemático da BNCC (EF03MA06)!');
       onRewardCustomSolve();
     } else {

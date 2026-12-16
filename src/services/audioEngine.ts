@@ -141,9 +141,90 @@ class NatalAudioEngine {
     });
   }
 
-  // Sinos natalinos ao acertar
-  public playSuccessChime() {
+  // Sinos mágicos encantados ao acertar cada alternativa correta (sinos natalinos + celesta FM + cascata mágica)
+  public playMagicalBells() {
+    if (this.isMuted) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    // Mantém o toque natalino dos sinos metálicos e guizos de trenó
     this.playChristmasBells();
+
+    const now = ctx.currentTime;
+    const magicGain = ctx.createGain();
+    magicGain.gain.setValueAtTime(0.85, now);
+    magicGain.connect(ctx.destination);
+
+    // 1. Sinos de celesta mágica com síntese FM e par detuned etéreo (acorde Cmaj9 encantado)
+    const enchantedChimeNotes = [
+      { freq: 1046.5, t: 0.02, decay: 0.9, vol: 0.085 },  // C6
+      { freq: 1318.51, t: 0.09, decay: 0.95, vol: 0.085 }, // E6
+      { freq: 1567.98, t: 0.16, decay: 1.05, vol: 0.09 },  // G6
+      { freq: 1975.53, t: 0.23, decay: 1.15, vol: 0.08 },  // B6 (toque mágico luminoso)
+      { freq: 2349.32, t: 0.31, decay: 1.25, vol: 0.075 }, // D7 (9ª cintilante)
+    ];
+
+    enchantedChimeNotes.forEach(({ freq, t, decay, vol }) => {
+      const startTime = now + t;
+
+      // Oscilador modulador FM para timbre de sino de cristal mágico
+      const modOsc = ctx.createOscillator();
+      const modGain = ctx.createGain();
+      modOsc.type = 'sine';
+      modOsc.frequency.setValueAtTime(freq * 2.5, startTime);
+      modGain.gain.setValueAtTime(freq * 0.42, startTime);
+      modGain.gain.exponentialRampToValueAtTime(1.0, startTime + 0.18);
+
+      // Par de portadoras levemente desafinadas (+/- 3.5 Hz) para cintilação etérea
+      [-3.5, 3.5].forEach((detuneHz) => {
+        const carrier = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        carrier.type = 'sine';
+        carrier.frequency.setValueAtTime(freq + detuneHz, startTime);
+        modGain.connect(carrier.frequency);
+
+        gain.gain.setValueAtTime(0.0004, startTime);
+        gain.gain.linearRampToValueAtTime(vol * 0.55, startTime + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0003, startTime + decay);
+
+        carrier.connect(gain);
+        gain.connect(magicGain);
+
+        carrier.start(startTime);
+        carrier.stop(startTime + decay + 0.04);
+      });
+
+      modOsc.connect(modGain);
+      modOsc.start(startTime);
+      modOsc.stop(startTime + 0.22);
+    });
+
+    // 2. Cascata de poeira estelar / sinos de fada ascendentes (brilho mágico final)
+    const stardustCascade = [2093.0, 2349.32, 2637.02, 3135.96, 3520.0, 4186.01];
+    stardustCascade.forEach((freq, idx) => {
+      const startTime = now + 0.24 + idx * 0.048;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      gain.gain.setValueAtTime(0.0003, startTime);
+      gain.gain.linearRampToValueAtTime(0.042, startTime + 0.005);
+      gain.gain.exponentialRampToValueAtTime(0.00025, startTime + 0.52);
+
+      osc.connect(gain);
+      gain.connect(magicGain);
+
+      osc.start(startTime);
+      osc.stop(startTime + 0.55);
+    });
+  }
+
+  // Sinos natalinos mágicos ao acertar
+  public playSuccessChime() {
+    this.playMagicalBells();
   }
 
   // Som suave e acolhedor ao errar (sem assustar a criança)
